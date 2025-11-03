@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.MakeupCategory">
+    <ImageView
+        android:id="@+id/imageView5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_22sdp"
+        android:src="@drawable/ic_baseline_arrow_back_24"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <TextView
+        android:id="@+id/Txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Makeup Categories"
+        android:textAlignment="center"
+        android:textColor="@color/brown"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:textSize="@dimen/_20sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+     <ScrollView
+         android:layout_width="match_parent"
+         android:layout_marginTop="@dimen/_60sdp"
+         android:layout_height="match_parent">
+         <androidx.constraintlayout.widget.ConstraintLayout
+             android:layout_width="match_parent"
+             android:layout_height="match_parent">
+             <androidx.constraintlayout.widget.ConstraintLayout
+                 android:layout_width="@dimen/_140sdp"
+                 android:id="@+id/eyeMakeup"
+                 android:layout_marginTop="@dimen/_20sdp"
+                 android:layout_marginStart="@dimen/_5sdp"
+                 app:layout_constraintStart_toStartOf="parent"
+                 app:layout_constraintTop_toTopOf="parent"
+                 android:layout_height="wrap_content">
+                 <androidx.cardview.widget.CardView
+                     android:layout_width="0dp"
+                     android:layout_height="match_parent"
+                     app:cardCornerRadius="8dp"
+                     android:layout_margin="5dp"
+                     android:id="@+id/imageVieweye"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toTopOf="parent"
+                     android:elevation="10dp">
+
+                     <ImageView
+                         android:id="@+id/roundedImageVieweye"
+                         android:layout_width="wrap_content"
+                         android:layout_height="match_parent"
+                         android:src="@drawable/eye"
+                         android:background="@color/white"
+                         android:scaleType="centerCrop"
+                         />
+                 </androidx.cardview.widget.CardView>
+
+
+                 <TextView
+                     android:id="@+id/eye"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Full tutorial of eye makeup"
+                     android:textSize="@dimen/_10sdp"
+                     android:singleLine="true"
+
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textColor="@color/brown"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/imageVieweye" />
+
+                 <TextView
+                     android:id="@+id/eye2"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Eye Makeup"
+                     android:singleLine="true"
+                     android:textColor="@color/yellow"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textStyle="bold"
+                     android:textSize="@dimen/_20sdp"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/eye" />
+             </androidx.constraintlayout.widget.ConstraintLayout>
+
+             <androidx.constraintlayout.widget.ConstraintLayout
+                 android:layout_width="@dimen/_140sdp"
+                 android:layout_marginEnd="@dimen/_5sdp"
+                 android:layout_marginTop="@dimen/_20sdp"
+                 android:id="@+id/faceMakeup"
+                 app:layout_constraintStart_toEndOf="@+id/eyeMakeup"
+                 app:layout_constraintEnd_toEndOf="parent"
+                 app:layout_constraintTop_toTopOf="parent"
+                 android:layout_height="wrap_content">
+                 <androidx.cardview.widget.CardView
+                     android:layout_width="0dp"
+                     android:layout_height="match_parent"
+                     app:cardCornerRadius="8dp"
+                     android:layout_margin="5dp"
+                     android:id="@+id/imageViewface"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toTopOf="parent"
+                     android:elevation="10dp">
+
+                     <ImageView
+                         android:id="@+id/roundedImageViewface"
+                         android:layout_width="match_parent"
+                         android:layout_height="match_parent"
+                         android:background="@color/white"
+                         android:scaleType="centerCrop"
+                         android:src="@drawable/weddingmakeup" />
+                 </androidx.cardview.widget.CardView>
+
+
+                 <TextView
+                     android:id="@+id/face"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Full tutorial of face makeup"
+                     android:textSize="@dimen/_10sdp"
+                     android:singleLine="true"
+
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textColor="@color/brown"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/imageViewface" />
+
+                 <TextView
+                     android:id="@+id/face2"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Face Makeup"
+                     android:singleLine="true"
+                     android:textColor="@color/yellow"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textStyle="bold"
+                     android:textSize="@dimen/_20sdp"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/face" />
+             </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+             <androidx.constraintlayout.widget.ConstraintLayout
+                 android:layout_width="@dimen/_140sdp"
+                 android:id="@+id/festival"
+                 android:layout_marginTop="@dimen/_20sdp"
+                 android:layout_marginStart="@dimen/_5sdp"
+                 app:layout_constraintStart_toStartOf="parent"
+                 app:layout_constraintTop_toBottomOf="@+id/eyeMakeup"
+                 android:layout_height="wrap_content">
+                 <androidx.cardview.widget.CardView
+                     android:layout_width="0dp"
+                     android:layout_height="match_parent"
+                     app:cardCornerRadius="8dp"
+                     android:layout_margin="5dp"
+                     android:id="@+id/imageViewfestival"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toTopOf="parent"
+                     android:elevation="10dp">
+
+                     <ImageView
+                         android:id="@+id/roundedImageViewfestival"
+                         android:layout_width="wrap_content"
+                         android:layout_height="match_parent"
+                         android:src="@drawable/festival"
+                         android:background="@color/white"
+                         android:scaleType="centerCrop"
+                         />
+                 </androidx.cardview.widget.CardView>
+
+
+                 <TextView
+                     android:id="@+id/festivalText"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:text="Full tutorial of festival makeup"
+                     android:textColor="@color/brown"
+                     android:singleLine="true"
+
+                     android:textSize="@dimen/_10sdp"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/imageViewfestival" />
+
+                 <TextView
+                     android:id="@+id/festival2"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Festival"
+                     android:singleLine="true"
+                     android:textColor="@color/yellow"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textStyle="bold"
+                     android:textSize="@dimen/_20sdp"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/festivalText" />
+             </androidx.constraintlayout.widget.ConstraintLayout>
+
+             <androidx.constraintlayout.widget.ConstraintLayout
+                 android:layout_width="@dimen/_140sdp"
+                 android:layout_marginEnd="@dimen/_5sdp"
+                 android:id="@+id/lipMakeup"
+                 android:layout_marginTop="@dimen/_20sdp"
+                 app:layout_constraintStart_toEndOf="@+id/festival"
+                 app:layout_constraintEnd_toEndOf="parent"
+                 app:layout_constraintTop_toBottomOf="@+id/faceMakeup"
+                 android:layout_height="wrap_content">
+                 <androidx.cardview.widget.CardView
+                     android:layout_width="0dp"
+                     android:layout_height="match_parent"
+                     app:cardCornerRadius="8dp"
+                     android:layout_margin="5dp"
+                     android:id="@+id/imageViewlip"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toTopOf="parent"
+                     android:elevation="10dp">
+
+                     <ImageView
+                         android:id="@+id/roundedImageViewlip"
+                         android:layout_width="wrap_content"
+                         android:layout_height="match_parent"
+                         android:src="@drawable/lipmakeup"
+                         android:background="@color/white"
+                         />
+                 </androidx.cardview.widget.CardView>
+
+
+                 <TextView
+                     android:id="@+id/lipTxt"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Full tutorial of Lip makeup"
+                     android:textSize="@dimen/_10sdp"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:singleLine="true"
+
+                     android:textColor="@color/brown"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/imageViewlip" />
+
+                 <TextView
+                     android:id="@+id/lipTxt2"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Lip Makeup"
+                     android:singleLine="true"
+                     android:textColor="@color/yellow"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textStyle="bold"
+                     android:textSize="@dimen/_20sdp"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/lipTxt" />
+             </androidx.constraintlayout.widget.ConstraintLayout>
+             <androidx.constraintlayout.widget.ConstraintLayout
+                 android:layout_width="@dimen/_140sdp"
+                 android:id="@+id/manicur"
+                 android:layout_marginTop="@dimen/_20sdp"
+                 android:layout_marginStart="@dimen/_5sdp"
+                 app:layout_constraintStart_toStartOf="parent"
+                 app:layout_constraintTop_toBottomOf="@+id/festival"
+                 android:layout_height="wrap_content">
+                 <androidx.cardview.widget.CardView
+                     android:layout_width="0dp"
+                     android:layout_height="match_parent"
+                     app:cardCornerRadius="8dp"
+                     android:layout_margin="5dp"
+                     android:id="@+id/imageView"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toTopOf="parent"
+                     android:elevation="10dp">
+
+                     <ImageView
+                         android:id="@+id/roundedImageView"
+                         android:layout_width="wrap_content"
+                         android:layout_height="match_parent"
+                         android:src="@drawable/manicur"
+                         android:background="@color/white"
+                         android:scaleType="centerCrop"
+                         />
+                 </androidx.cardview.widget.CardView>
+
+
+                 <TextView
+                     android:id="@+id/menicurTxt"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Full tutorial of manicur"
+                     android:textSize="@dimen/_10sdp"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:singleLine="true"
+
+                     android:textColor="@color/brown"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/imageView" />
+
+                 <TextView
+                     android:id="@+id/mehndi2"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Manicur"
+                     android:singleLine="true"
+                     android:textColor="@color/yellow"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textStyle="bold"
+                     android:textSize="@dimen/_20sdp"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/menicurTxt" />
+             </androidx.constraintlayout.widget.ConstraintLayout>
+
+             <androidx.constraintlayout.widget.ConstraintLayout
+                 android:layout_width="@dimen/_140sdp"
+                 android:layout_marginEnd="@dimen/_5sdp"
+                 android:layout_marginTop="@dimen/_20sdp"
+                 android:id="@+id/simpleMakeup"
+                 app:layout_constraintStart_toEndOf="@+id/manicur"
+                 app:layout_constraintEnd_toEndOf="parent"
+                 app:layout_constraintTop_toBottomOf="@+id/lipMakeup"
+                 android:layout_height="wrap_content">
+                 <androidx.cardview.widget.CardView
+                     android:layout_width="0dp"
+                     android:layout_height="match_parent"
+                     app:cardCornerRadius="8dp"
+                     android:layout_margin="5dp"
+                     android:id="@+id/imageView2"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toTopOf="parent"
+                     android:elevation="10dp">
+
+                     <ImageView
+                         android:id="@+id/roundedImageView2"
+                         android:layout_width="match_parent"
+                         android:layout_height="match_parent"
+                         android:src="@drawable/simplemakeup"
+                         android:background="@color/white"
+                         android:scaleType="centerCrop"
+                         />
+                 </androidx.cardview.widget.CardView>
+
+
+                 <TextView
+                     android:id="@+id/simpleMakeupTxt"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Full tutorial of simple makeup"
+                     android:textSize="@dimen/_10sdp"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:singleLine="true"
+
+                     android:textColor="@color/brown"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/imageView2" />
+
+                 <TextView
+                     android:id="@+id/dress2"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Simple Makeup"
+                     android:singleLine="true"
+                     android:textColor="@color/yellow"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textStyle="bold"
+                     android:textSize="@dimen/_20sdp"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/simpleMakeupTxt" />
+             </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+             <androidx.constraintlayout.widget.ConstraintLayout
+                 android:layout_width="@dimen/_140sdp"
+                 android:id="@+id/summerMakeup"
+                 android:layout_marginTop="@dimen/_20sdp"
+                 android:layout_marginStart="@dimen/_5sdp"
+                 app:layout_constraintStart_toStartOf="parent"
+                 app:layout_constraintTop_toBottomOf="@+id/manicur"
+                 android:layout_height="wrap_content">
+                 <androidx.cardview.widget.CardView
+                     android:layout_width="0dp"
+                     android:layout_height="match_parent"
+                     app:cardCornerRadius="8dp"
+                     android:layout_margin="5dp"
+                     android:id="@+id/imageView3"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toTopOf="parent"
+                     android:elevation="10dp">
+
+                     <ImageView
+                         android:id="@+id/roundedImageView3"
+                         android:layout_width="wrap_content"
+                         android:layout_height="match_parent"
+                         android:src="@drawable/summermakeup"
+                         android:background="@color/white"
+                         android:scaleType="centerCrop"
+                         />
+                 </androidx.cardview.widget.CardView>
+
+
+                 <TextView
+                     android:id="@+id/summerMakeupTxt"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Full tutorial of summer makeup"
+                     android:textSize="@dimen/_10sdp"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:singleLine="true"
+
+                     android:textColor="@color/brown"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/imageView3" />
+
+                 <TextView
+                     android:id="@+id/hair2"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Summer Makeup"
+                     android:singleLine="true"
+                     android:textColor="@color/yellow"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textStyle="bold"
+                     android:textSize="@dimen/_20sdp"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/summerMakeupTxt" />
+             </androidx.constraintlayout.widget.ConstraintLayout>
+
+             <androidx.constraintlayout.widget.ConstraintLayout
+                 android:layout_width="@dimen/_140sdp"
+                 android:layout_marginEnd="@dimen/_5sdp"
+                 android:id="@+id/weddingMakeup"
+                 android:layout_marginTop="@dimen/_20sdp"
+                 app:layout_constraintStart_toEndOf="@+id/summerMakeup"
+                 app:layout_constraintEnd_toEndOf="parent"
+                 app:layout_constraintTop_toBottomOf="@+id/simpleMakeup"
+                 android:layout_height="wrap_content">
+                 <androidx.cardview.widget.CardView
+                     android:layout_width="0dp"
+                     android:layout_height="match_parent"
+                     app:cardCornerRadius="8dp"
+                     android:layout_margin="5dp"
+                     android:id="@+id/imageView4"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toTopOf="parent"
+                     android:elevation="10dp">
+
+                     <ImageView
+                         android:id="@+id/roundedImageView4"
+                         android:layout_width="match_parent"
+                         android:layout_height="match_parent"
+                         android:src="@drawable/facemakeup"
+                         android:background="@color/white"
+                         android:scaleType="centerCrop"
+                         />
+                 </androidx.cardview.widget.CardView>
+
+
+                 <TextView
+                     android:id="@+id/weddingmakeuptxt"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Full tutorial of wedding makeup"
+                     android:textSize="@dimen/_10sdp"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:singleLine="true"
+
+                     android:textColor="@color/brown"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/imageView4" />
+
+                 <TextView
+                     android:id="@+id/makeup2"
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:text="Wedding Makeup"
+                     android:singleLine="true"
+                     android:textColor="@color/yellow"
+                     android:paddingStart="@dimen/_5sdp"
+                     android:textStyle="bold"
+                     android:textSize="@dimen/_20sdp"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toBottomOf="@+id/weddingmakeuptxt" />
+             </androidx.constraintlayout.widget.ConstraintLayout>
+         </androidx.constraintlayout.widget.ConstraintLayout>
+     </ScrollView>
+
+<!--    <Button-->
+<!--        android:id="@+id/eyeMakeup"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="67dp"-->
+<!--        android:layout_marginEnd="26dp"-->
+<!--        android:text="EyeMakeup"-->
+<!--        app:layout_constraintEnd_toStartOf="@+id/faceMakeup"-->
+<!--        app:layout_constraintTop_toTopOf="parent" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/faceMakeup"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginEnd="38dp"-->
+<!--        android:text="Face Makeup"-->
+<!--        app:layout_constraintBaseline_toBaselineOf="@+id/eyeMakeup"-->
+<!--        app:layout_constraintEnd_toEndOf="parent" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/lipMakeup"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="LipMakeup"-->
+<!--        app:layout_constraintBaseline_toBaselineOf="@+id/festivalMakeup"-->
+<!--        app:layout_constraintStart_toStartOf="@+id/simpleMakeup" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/festivalMakeup"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="39dp"-->
+<!--        android:text="FestivalMAkeup"-->
+<!--        app:layout_constraintStart_toStartOf="@+id/eyeMakeup"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/faceMakeup" />-->
+
+<!--    <Button-->
+
+<!--        android:id="@+id/simpleMakeup"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginEnd="24dp"-->
+<!--        android:text="simpleMakeup"-->
+<!--        app:layout_constraintBaseline_toBaselineOf="@+id/manicure"-->
+<!--        app:layout_constraintEnd_toEndOf="parent" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/manicure"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="31dp"-->
+<!--        android:text="Manicure"-->
+<!--        app:layout_constraintStart_toStartOf="@+id/festivalMakeup"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/festivalMakeup" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/weddingMakeup"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginEnd="9dp"-->
+<!--        android:text="weddingMakeup"-->
+<!--        app:layout_constraintBaseline_toBaselineOf="@+id/summerMakeup"-->
+<!--        app:layout_constraintEnd_toEndOf="parent" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/summerMakeup"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="39dp"-->
+<!--        android:text="Summer Makeup"-->
+<!--        app:layout_constraintStart_toStartOf="@+id/manicure"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/simpleMakeup" />-->
+</androidx.constraintlayout.widget.ConstraintLayout>

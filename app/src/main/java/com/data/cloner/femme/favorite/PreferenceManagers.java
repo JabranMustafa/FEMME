@@ -1,0 +1,193 @@
+package com.data.cloner.femme.favorite;
+
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+
+import java.lang.reflect.Type;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+
+public class PreferenceManagers {
+
+    private SharedPreferences sharedPreferences;
+    private SharedPreferences.Editor editor;
+
+    public PreferenceManagers(SharedPreferences sharedPreferences) {
+        this.sharedPreferences = sharedPreferences;
+        editor = sharedPreferences.edit();
+    }
+
+    public void saveDataInSet(@PreferenceKeys String key, String value) {
+        Set<String> stringSet = getStringSet(key);
+        if (stringSet == null)
+            stringSet = new LinkedHashSet<>();
+        stringSet.add(value);
+        save(key, stringSet);
+    }
+
+    public void deleteDataInSet(String mapKey, String dataKey) {
+        Set<String> stringSet = getStringSet(mapKey);
+        if (stringSet != null && stringSet.contains(dataKey)) {
+            stringSet.remove(dataKey);
+            save(mapKey, stringSet);
+        }
+    }
+
+    public void saveDataInMap(String mapKey, String dataKey, String dataValue) {
+        JsonHashMap jsonHashMapData = getMapData(mapKey);
+        if (jsonHashMapData == null)
+            jsonHashMapData = new JsonHashMap();
+        jsonHashMapData.put(dataKey, dataValue);
+        save(mapKey, jsonHashMapData.toString());
+    }
+
+
+    public  void deleteDataInMap(String mapKey, String dataKey) {
+        JsonHashMap jsonHashMapData = getMapData(mapKey);
+        if (jsonHashMapData != null && jsonHashMapData.containsKey(dataKey)) {
+            jsonHashMapData.remove(dataKey);
+            save(mapKey, jsonHashMapData.toString());
+        }
+    }
+
+    public  JsonHashMap getMapData(String mapKey) {
+        String value = sharedPreferences.getString(mapKey, null);
+        if (TextUtils.isEmpty(value))
+            return null;
+        return new JsonHashMap(value);
+    }
+
+
+    public void save(@PreferenceKeys String key, String value) {
+        editor.putString(key, value);
+        editor.apply();
+    }
+
+    public void save(@PreferenceKeys String key, boolean value) {
+        editor.putBoolean(key, value);
+        editor.apply();
+    }
+
+    public void save(@PreferenceKeys String key, float value) {
+        editor.putFloat(key, value);
+        editor.apply();
+    }
+
+    public void save(@PreferenceKeys String key, long value) {
+        editor.putLong(key, value);
+        editor.apply();
+    }
+
+    public void save(@PreferenceKeys String key, int value) {
+        editor.putInt(key, value);
+        editor.apply();
+    }
+
+    public void save(@PreferenceKeys String key, Set<String> values) {
+        editor.putStringSet(key, values);
+        editor.apply();
+    }
+
+
+
+    public void saveObject(@PreferenceKeys String key, Object object) {
+        String objectJSON;
+        try {
+            objectJSON = GsonUtil.convertToJSON(object);
+        } catch (Exception e) {
+            return;
+        }
+        if (TextUtils.isEmpty(objectJSON)) {
+            return;
+        }
+        editor.putString(key, objectJSON);
+        editor.apply();
+    }
+
+    public <T> T getObject(@PreferenceKeys String key, Type typeOfT) {
+
+        String objectJSON = sharedPreferences.getString(key, null);
+        if (TextUtils.isEmpty(objectJSON))
+            return null;
+        try {
+            return GsonUtil.convertToObject(objectJSON, typeOfT);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public <T> T getObject(@PreferenceKeys String key, Class<T> tClass) {
+
+        String objectJSON = sharedPreferences.getString(key, null);
+        if (TextUtils.isEmpty(objectJSON))
+            return null;
+        try {
+            return GsonUtil.convertToObject(objectJSON, tClass);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public boolean getBoolean(@PreferenceKeys String key) {
+        return sharedPreferences.getBoolean(key, false);
+    }
+
+    public boolean getBoolean(@PreferenceKeys String key, boolean defaultValue) {
+        return sharedPreferences.getBoolean(key, defaultValue);
+    }
+
+    public float getFloat(@PreferenceKeys String key) {
+        return sharedPreferences.getFloat(key, 0);
+    }
+
+    public float getFloat(@PreferenceKeys String key, int defaultValue) {
+        return sharedPreferences.getFloat(key, defaultValue);
+    }
+
+    public int getInt(@PreferenceKeys String key) {
+        return sharedPreferences.getInt(key, 0);
+    }
+
+    public int getInt(@PreferenceKeys String key, int defaultValue) {
+        return sharedPreferences.getInt(key, defaultValue);
+    }
+
+    public long getLong(@PreferenceKeys String key) {
+        return sharedPreferences.getLong(key, 0);
+    }
+
+    public String getString( @PreferenceKeys String key) {
+        return sharedPreferences.getString(key, null);
+    }
+
+    public String getString(@PreferenceKeys String key, String defaultValue) {
+        return sharedPreferences.getString(key, defaultValue);
+    }
+
+    public Set<String> getStringSet(@PreferenceKeys String key) {
+        return sharedPreferences.getStringSet(key, null);
+    }
+
+    public Map<String, ?> getAll() {
+        return sharedPreferences.getAll();
+    }
+
+    public boolean contains(@PreferenceKeys String key) {
+        return sharedPreferences.contains(key);
+    }
+
+    public void remove(@PreferenceKeys String key) {
+        editor.remove(key);
+        editor.apply();
+    }
+
+    public void removeAll() {
+        editor.clear();
+        editor.apply();
+    }
+
+
+}
+
+
