@@ -13,3 +13,13 @@
 .externalNativeBuild
 .cxx
 local.properties
+/build
+*/build/
+.idea/
+local.properties
+*.iml
+*.keystore
+*.jks
+*.log
+*.apk
+*.aab
